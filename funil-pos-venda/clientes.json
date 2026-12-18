@@ -1,0 +1,237 @@
+[
+  {
+    "slug": "clinica-exemplo-criativos",
+    "nome": "Clínica Exemplo",
+    "contato": "Marina",
+    "marca": "criativos",
+    "fechou": "2026-12-12",
+    "meses": 6,
+    "plano": null,
+    "trafego": true,
+    "valor": null,
+    "forma": "InfinitePay ou Pix",
+    "parcelas": null,
+    "diaPagamento": 12,
+    "link": null,
+    "exemplo": true,
+    "concluidas": {
+      "fechou": "2026-12-12",
+      "grupo": "2026-12-12",
+      "contrato": "2026-12-13",
+      "briefing": "2026-12-14",
+      "perfil": "2026-12-16",
+      "pagamento": "2026-12-12"
+    },
+    "ciclos": {},
+    "demandas": [],
+    "pagamentos": [
+      {
+        "ref": "Mês 1",
+        "vence": "2026-12-14",
+        "valor": null,
+        "pago": "2026-12-12"
+      },
+      {
+        "ref": "Mês 2",
+        "vence": "2027-01-12",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 3",
+        "vence": "2027-02-12",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 4",
+        "vence": "2027-03-12",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 5",
+        "vence": "2027-04-12",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 6",
+        "vence": "2027-05-12",
+        "valor": null,
+        "pago": null
+      }
+    ]
+  },
+  {
+    "slug": "loja-exemplo-criativos",
+    "nome": "Loja Exemplo",
+    "contato": "Paulo",
+    "marca": "criativos",
+    "fechou": "2026-11-05",
+    "meses": 6,
+    "plano": null,
+    "trafego": false,
+    "valor": null,
+    "forma": "InfinitePay ou Pix",
+    "parcelas": null,
+    "diaPagamento": 6,
+    "link": null,
+    "exemplo": true,
+    "concluidas": {
+      "fechou": "2026-11-05",
+      "grupo": "2026-11-05",
+      "contrato": "2026-11-06",
+      "briefing": "2026-11-07",
+      "conexao": "2026-11-07",
+      "perfil": "2026-11-09",
+      "lote1": "2026-11-12",
+      "aprovacao": "2026-11-14",
+      "noar": "2026-11-15",
+      "lote2": "2026-11-21",
+      "aprovacao2": "2026-11-23",
+      "mespronto": "2026-11-24",
+      "pagamento": "2026-11-06"
+    },
+    "ciclos": {
+      "2": {
+        "pronto": "2026-12-12",
+        "loteA": "2026-12-12",
+        "aprovA": "2026-12-12",
+        "loteB": "2026-12-12",
+        "aprovB": "2026-12-12"
+      }
+    },
+    "demandas": [
+      {
+        "texto": "Arte de horário de fim de ano",
+        "aberta": "2026-12-18",
+        "prazo": "2026-12-22",
+        "feita": null
+      }
+    ],
+    "pagamentos": [
+      {
+        "ref": "Mês 1",
+        "vence": "2026-11-07",
+        "valor": null,
+        "pago": "2026-11-06"
+      },
+      {
+        "ref": "Mês 2",
+        "vence": "2026-12-06",
+        "valor": null,
+        "pago": "2026-12-06"
+      },
+      {
+        "ref": "Mês 3",
+        "vence": "2027-01-06",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 4",
+        "vence": "2027-02-06",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 5",
+        "vence": "2027-03-06",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 6",
+        "vence": "2027-04-06",
+        "valor": null,
+        "pago": null
+      }
+    ]
+  },
+  {
+    "slug": "fundador-exemplo-conteudos",
+    "nome": "Fundador Exemplo",
+    "contato": "Rafael",
+    "marca": "conteudos",
+    "fechou": "2026-12-01",
+    "meses": 3,
+    "plano": null,
+    "trafego": false,
+    "valor": null,
+    "forma": "InfinitePay ou Pix",
+    "parcelas": null,
+    "diaPagamento": 1,
+    "link": null,
+    "exemplo": true,
+    "concluidas": {
+      "fechou": "2026-12-01",
+      "grupo": "2026-12-01",
+      "contrato": "2026-12-02",
+      "briefing": "2026-12-03",
+      "conexao": "2026-12-04",
+      "perfil": "2026-12-05",
+      "material": "2026-12-07",
+      "lote1": "2026-12-12",
+      "aprovacao": "2026-12-15",
+      "pagamento": "2026-12-01"
+    },
+    "ciclos": {},
+    "demandas": [],
+    "pagamentos": [
+      {
+        "ref": "Mês 1",
+        "vence": "2026-12-03",
+        "valor": null,
+        "pago": "2026-12-01"
+      },
+      {
+        "ref": "Mês 2",
+        "vence": "2027-01-01",
+        "valor": null,
+        "pago": null
+      },
+      {
+        "ref": "Mês 3",
+        "vence": "2027-02-01",
+        "valor": null,
+        "pago": null
+      }
+    ]
+  },
+  {
+    "slug": "loja-de-pneus-exemplo-sistemas",
+    "nome": "Loja de Pneus Exemplo",
+    "contato": "Carlos",
+    "marca": "sistemas",
+    "fechou": "2026-11-24",
+    "meses": 6,
+    "plano": null,
+    "trafego": false,
+    "valor": 17500,
+    "forma": "InfinitePay ou Pix",
+    "parcelas": 1,
+    "diaPagamento": 26,
+    "link": null,
+    "exemplo": true,
+    "concluidas": {
+      "fechou": "2026-11-24",
+      "grupo": "2026-11-25",
+      "diagnostico": "2026-11-28",
+      "dados": "2026-12-02",
+      "configuracao": "2026-12-11",
+      "validacao": "2026-12-15",
+      "pagamento": "2026-11-25"
+    },
+    "ciclos": {},
+    "demandas": [],
+    "pagamentos": [
+      {
+        "ref": "Parcela 1",
+        "vence": "2026-11-26",
+        "valor": 17500,
+        "pago": "2026-11-25"
+      }
+    ]
+  }
+]

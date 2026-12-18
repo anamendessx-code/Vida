@@ -4,52 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funil pós-venda Rápidos</title>
-<meta name="claude:search" content="Funil pós-venda do Grupo Rápidos em forma de linha de chegada: cada cliente aparece numa linha do tempo com pontos para cada etapa, do fechamento até o primeiro mês. Mostra etapas, prazos, quem faz o quê e as mensagens prontas de Criativos Rápidos, Conteúdos Rápidos e Sistemas Rápidos, com um cartão de cliente que simula atrasos. Também chamado de onboarding de clientes, playbook de implantação ou jornada pós-venda.">
+<meta name="claude:search" content="Central de clientes e funil pós-venda do Grupo Rápidos. Cada cliente anda numa linha de chegada com datas reais, do fechamento até o mês pronto, e quem já está com o mês pronto desce na fila. Tem a página que o próprio cliente acompanha, com cronograma, ordem do que será criado, pagamentos e próximos meses, e o modelo de cada marca com etapas, prazos e mensagens prontas. Também chamado de onboarding de clientes, cronograma de implantação ou painel de acompanhamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5a5a5a,#a9a9a9);--line:light-dark(#e4e4e2,#2a2a2c);--panel:light-dark(#f5f5f2,#19191b);--road:#131313;--late:#ff4436;--c:#FFC20E;--on:#141414}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5a5a5a,#a9a9a9);--line:light-dark(#e4e4e2,#2c2c2e);--panel:light-dark(#f5f5f2,#1a1a1c);--road:#131313;--late:#ff4436;--c:#FFC20E;--on:#141414}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,5vw,52px);font-weight:800}
 h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:8px}
 h3{font-size:20px;font-weight:700}
 p{margin:0}
+a{color:inherit}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin-inline:auto}
 .scroll{overflow-x:auto}.scroll a{flex:none}
-button,input{font:inherit}
+button{font:inherit}
 :focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.intro{color:var(--mut);max-width:70ch;margin-bottom:24px}
+.note{font-size:13px;color:var(--mut)}
+.alt{background:var(--panel)}
 
-/* topo */
 header{position:sticky;top:0;z-index:5;background:var(--road);color:#fff;border-bottom:4px solid var(--c)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
-.mark{font:800 18px Outfit,sans-serif;margin-right:auto}
+.mark{font:800 18px Outfit,sans-serif;margin-right:auto;text-decoration:none}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;border:1px solid #3a3a3a}
 .tabs a i{width:12px;height:12px;border-radius:50%;background:var(--t)}
 .tabs a[aria-current=true]{background:var(--t);color:var(--tx);border-color:var(--t)}
 .tabs a[aria-current=true] i{background:var(--tx)}
 nav.secs{display:flex;gap:4px;padding:0 max(5vw,16px) 8px;font-size:14px}
+nav.secs:empty{display:none}
 nav.secs a{color:#cfcfcf;text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
 nav.secs a:hover{color:#fff;background:#262626}
 
-/* pista */
 .hero{background:var(--road);color:#fff}
-.hero .lead{max-width:62ch;color:#d4d4d4;margin-top:12px;font-size:17px}
+.hero .lead{max-width:64ch;color:#d4d4d4;margin-top:12px;font-size:17px}
 .hero .lead b{color:#fff}
-.tw{overflow-x:auto;margin-top:clamp(24px,4vw,44px);padding-bottom:8px}
-.track{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(92px,1fr));list-style:none;margin:0;padding:40px 0 0;min-width:calc(var(--n)*92px)}
+.hero .note{color:#9a9a9a}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.kpis div{display:grid}
+.kpis b{font:800 44px/1 Outfit,sans-serif;color:var(--c)}
+.kpis b.lt{color:var(--late)}
+.kpis span{color:#cfcfcf;font-size:15px}
+
+/* pista */
+.tw{overflow-x:auto;margin-top:clamp(24px,4vw,40px);padding-bottom:8px}
+.track{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(84px,1fr));list-style:none;margin:0;padding:40px 0 0;min-width:calc(var(--n)*84px)}
 .rail{position:absolute;top:51px;height:6px;border-radius:3px;background:#333;left:calc(50% / var(--n));right:calc(50% / var(--n))}
-.rail span{display:block;height:100%;border-radius:3px;background:var(--c);transition:width .3s}
+.rail span{display:block;height:100%;border-radius:3px;background:var(--c)}
 .st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 4px}
 .st .d{margin-bottom:10px}
 .st strong{font-size:14px;line-height:1.25}
-.st small{font-size:13px;color:#a8a8a8}
+.st small{font-size:13px;color:#b5b5b5}
 .st em{font-style:normal;font-size:13px;color:#cfcfcf}
 .st em.atrasada{color:var(--late);font-weight:600}
 .st em.feita{color:var(--c)}
@@ -67,23 +78,7 @@ nav.secs a:hover{color:#fff;background:#262626}
 .d.futura{width:16px;height:16px;margin-block:6px;border:3px solid #555;background:var(--road)}
 @media (prefers-reduced-motion:no-preference){.d.agencia{animation:pulse 1.6s ease-in-out infinite}}
 @keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--c) 15%,transparent)}}
-
-/* simulador e cartão */
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);margin-top:clamp(24px,3vw,40px);align-items:start}
-.ctl{display:grid;gap:14px}
-.ctl h3{color:#fff}
-.ctl label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;color:#e6e6e6}
-.ctl input[type=checkbox]{width:22px;height:22px;accent-color:var(--c);flex:none}
-.ctl input[type=range]{width:100%;accent-color:var(--c);height:44px}
-.dia{font:800 44px Outfit,sans-serif;color:var(--c);line-height:1}
-.prev{padding:14px 16px;border-radius:10px;background:#1f1f1f;color:#d8d8d8;font-size:15px}
-.prev b{color:#fff}
-.card{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,24px);display:grid;gap:16px}
-.card .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.card .hd h3{font-size:22px;margin-right:auto}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--on)}
-.chip.cl{background:transparent;color:var(--ink);border:1.5px dashed currentColor}
-.mini{display:flex;align-items:center;gap:0;--road:var(--bg)}
+.mini{display:flex;align-items:center;--road:var(--bg)}
 .mini .d{width:18px;height:18px;color:var(--ink)}
 .mini .d.agencia{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 55%,transparent)}
 .mini .d.feita::after{width:6px;height:9px;border-width:0 2px 2px 0}
@@ -93,16 +88,40 @@ nav.secs a:hover{color:#fff;background:#262626}
 .mini .d.futura{width:12px;height:12px;border:2px solid var(--line);margin:0}
 .mini i{flex:1;height:3px;background:var(--line)}
 .mini i.on{background:var(--c)}
-.today{font:700 19px/1.3 Outfit,sans-serif}
+
+/* central */
+.grp{margin-top:40px}
+.grp:first-child{margin-top:0}
+.grp>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.grp>h2 small{font:500 16px Inter,sans-serif;color:var(--mut)}
+.grp>h2.lt{color:var(--late)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.cc{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.2vw,22px);display:grid;gap:14px;background:var(--bg);border-top:6px solid var(--c)}
+.cc.late{border-color:var(--late);border-top-color:var(--late)}
+.cc .hd,.cr .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.cc .hd h3{font-size:22px;margin-right:auto}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--c);color:var(--on)}
+.chip.cl{background:transparent;color:var(--ink);border:1.5px dashed currentColor}
+.today{font:700 18px/1.3 Outfit,sans-serif}
 .today.alert{color:var(--late)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cols h4{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600}
 .cols ul{margin:0;padding-left:18px;font-size:15px}
 .cols li+li{margin-top:4px}
 .cols .none{color:var(--mut);font-size:15px}
-.cols .lt{color:var(--late);font-weight:600}
-.note{font-size:13px;color:var(--mut)}
-.hero .note{color:#9a9a9a}
+.lt{color:var(--late);font-weight:600}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.cr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:8px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.cr:last-child{border-bottom:1px solid var(--line)}
+.cr b{font:700 18px Outfit,sans-serif}
+.cr p{color:var(--mut);font-size:15px}
+.list{display:grid}
+.list>div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:4px 18px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.list>div:last-child{border-bottom:1px solid var(--line)}
+.list .w{font:700 16px Outfit,sans-serif}
+.list .s{font-size:14px;color:var(--mut);text-align:right}
+.list .s.lt{color:var(--late)}
+.empty{color:var(--mut);padding:12px 0}
 
 /* mensagens */
 .msg{background:var(--panel);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
@@ -112,14 +131,31 @@ var{font-style:normal;background:color-mix(in srgb,var(--c) 30%,transparent);bor
 .cp{min-height:44px;min-width:88px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
 .cp:hover{background:var(--ink);color:var(--bg)}
 
-/* decisões */
-.dec{background:var(--c);color:var(--on)}
-.dec ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px;margin:16px 0 0;padding:0;list-style:none;counter-reset:k}
-.dec li{font-size:16px}
-.dec li b{display:block;font:700 19px Outfit,sans-serif;margin-bottom:4px}
+/* cliente */
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.now>div{border-radius:14px;padding:clamp(16px,2.4vw,24px);background:var(--panel)}
+.now>div.you{background:var(--c);color:var(--on)}
+.now h3{margin-bottom:10px}
+.now ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.now li b{display:block}
+.now li span{font-size:15px;opacity:.85}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;counter-reset:s}
+.steps li{display:grid;align-content:start;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;counter-increment:s}
+.steps li::before{content:counter(s);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font:800 18px Outfit,sans-serif}
+.steps b{font:700 18px Outfit,sans-serif}
+.steps p{font-size:15px;color:var(--mut)}
+.steps p i{font-style:normal;color:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.months>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.months>div.on{border:2px solid var(--c)}
+.months b{font:700 19px Outfit,sans-serif}
+.months p{font-size:14px;color:var(--mut)}
+.months em{font-style:normal;font-size:14px;font-weight:600}
 
-/* etapas */
-.intro{color:var(--mut);max-width:70ch;margin-bottom:24px}
+/* modelo */
+.dec{background:var(--c);color:var(--on)}
+.dec ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px;margin:16px 0 0;padding:0;list-style:none}
+.dec li b{display:block;font:700 19px Outfit,sans-serif;margin-bottom:4px}
 .tl{list-style:none;margin:0;padding:0}
 .tl>li{display:grid;grid-template-columns:84px 28px minmax(0,1fr);gap:0 18px;position:relative;padding-bottom:36px}
 .tl>li::before{content:"";position:absolute;left:calc(84px + 18px + 13px);top:30px;bottom:0;width:3px;background:var(--line)}
@@ -128,345 +164,70 @@ var{font-style:normal;background:color-mix(in srgb,var(--c) 30%,transparent);bor
 .tl .d{color:var(--ink);--road:var(--bg)}
 .tl .body{display:grid;gap:12px}
 .tl .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.tl .faz{font-size:16px;max-width:75ch}
+.tl .faz{max-width:75ch}
 .tl dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin:0}
 .tl dt{font-size:13px;color:var(--mut);font-weight:600}
 .tl dd{margin:2px 0 0;font-size:15px}
 .who{display:flex;flex-wrap:wrap;gap:6px}
 .who span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
 .who span.cli{border-style:dashed;border-color:var(--ink)}
-.alt{background:var(--panel)}
-
-/* depois */
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.rows{display:grid;gap:0}
 .rows>div{padding:14px 0;border-top:1px solid var(--line)}
 .rows>div:last-child{border-bottom:1px solid var(--line)}
 .rows b{display:block;font:700 17px Outfit,sans-serif;margin-bottom:2px}
 .rows p{color:var(--mut);font-size:15px}
 .week{display:grid;gap:12px}
 .rule{font-size:15px;margin-top:14px;padding-left:14px;border-left:3px solid var(--c)}
-
-/* travas */
-.tr{display:grid;gap:0}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin:8px 0 24px;border-radius:12px;overflow:hidden}
+.cyc>div{padding:14px;background:var(--bg)}
+.cyc>div.g{background:var(--c);color:var(--on)}
+.cyc b{display:block;font:800 22px Outfit,sans-serif}
+.cyc span{font-size:14px}
 .tr>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:18px 0;border-top:1px solid var(--line)}
 .tr .a{font-weight:600}
-.tr .b{color:var(--ink)}
 .tr .lab{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
-
-/* estados e papéis */
 .states{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;margin-top:16px}
-.states>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;--road:var(--bg);color:var(--ink)}
-.states b{display:block}
-.states p{color:var(--mut);font-size:15px}
+.states>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;--road:var(--panel);color:var(--ink)}
+.states p,.roles p{color:var(--mut);font-size:15px}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px;margin-top:16px}
 .roles b{font:700 17px Outfit,sans-serif;display:block}
-.roles p{color:var(--mut);font-size:15px}
-pre{overflow-x:auto;background:var(--panel);border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+pre{overflow-x:auto;background:var(--panel);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;margin:0}
 code{overflow-wrap:anywhere}
 footer{background:var(--road);color:#a9a9a9;font-size:14px}
-#err{color:var(--late)}
+.err{color:var(--late)}
 
 @media(max-width:820px){
- .sim,.grid2,.tr>div{grid-template-columns:minmax(0,1fr)}
+ .grid2,.tr>div,.now{grid-template-columns:minmax(0,1fr)}
  .tl dl{grid-template-columns:minmax(0,1fr)}
+ .cr{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
+ header{position:static}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%}
+ .tabs a{flex:none}
  .tl>li{grid-template-columns:28px minmax(0,1fr);gap:0 14px}
  .tl>li::before{left:13px}
  .tl .when{grid-column:2;text-align:left;order:-1;font-size:15px}
  .tl .d{grid-row:1/3;grid-column:1}
  .tl .body{grid-column:2}
  .cols{grid-template-columns:minmax(0,1fr)}
+ .list>div{grid-template-columns:minmax(0,1fr)}
+ .list .s{text-align:left}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="top">
-  <span class="mark">Grupo Rápidos · pós-venda</span>
-  <nav class="tabs" id="tabs" aria-label="Marcas"></nav>
+  <a class="mark" href="#central">Grupo Rápidos · pós-venda</a>
+  <nav class="tabs" id="tabs" aria-label="Telas"></nav>
  </div>
- <nav class="secs scroll" aria-label="Seções">
-  <a href="#pista">Linha de chegada</a><a href="#decisoes">Decisões</a><a href="#etapas">Etapas</a><a href="#depois">Depois da chegada</a><a href="#travas">Onde travava</a><a href="#leitura">Como ler os pontos</a><a href="#papeis">Quem faz o quê</a><a href="#sites">Para os sites</a>
- </nav>
+ <nav class="secs scroll" id="secs" aria-label="Seções"></nav>
 </header>
-
-<main>
-<section class="hero band" id="pista">
- <div class="in">
-  <h1 id="h1">Carregando o funil…</h1>
-  <p class="lead" id="lead">Cada cliente anda numa linha com um ponto por etapa, do fechamento até a linha de chegada.</p>
-  <p id="err"></p>
-  <div class="tw"><ol class="track" id="track"></ol></div>
-  <div class="sim">
-   <div class="ctl">
-    <h3>Simule um cliente</h3>
-    <div><span class="dia" id="diaTxt">D0</span></div>
-    <label for="dia" style="min-height:0">Arraste para avançar os dias desde o fechamento</label>
-    <input type="range" id="dia" min="0" max="33" value="6">
-    <label><input type="checkbox" id="sim0"><span id="sim0t"></span></label>
-    <label><input type="checkbox" id="sim1"><span id="sim1t"></span></label>
-    <div class="prev" id="prev"></div>
-   </div>
-   <div class="card" id="card" aria-live="polite"></div>
-  </div>
- </div>
-</section>
-
-<section class="dec band" id="decisoes">
- <div class="in">
-  <h2>Três decisões para fechar o modelo</h2>
-  <p>Os prazos abaixo são sugestões a partir do que vocês já fazem. Antes de virar padrão das franquias, falta decidir:</p>
-  <ol>
-   <li><b>Aprovação automática em 48 horas</b>Colocar no contrato que peça sem comentário em 48 horas conta como aprovada. É o que resolve o cliente que segura a aprovação.</li>
-   <li><b>Dados do contrato no aceite</b>Pedir razão social, CNPJ, endereço e quem assina no botão de aceite da página da proposta, para o contrato sair no mesmo dia.</li>
-   <li><b>Prazos de cada marca</b>Confirmar os prazos: no ar em até 11 dias na Criativos, em até 15 na Conteúdos e em até 25 na Sistemas.</li>
-  </ol>
- </div>
-</section>
-
-<section class="band" id="etapas">
- <div class="in">
-  <h2 id="etH">Etapas</h2>
-  <p class="intro" id="etP"></p>
-  <ol class="tl" id="tl"></ol>
- </div>
-</section>
-
-<section class="band alt" id="depois">
- <div class="in">
-  <h2>Depois da linha de chegada</h2>
-  <p class="intro">Depois da chegada, a linha vira um ritmo fixo. A rotina das 8h30 continua lendo os grupos e o painel todo dia.</p>
-  <div class="grid2">
-   <div><div class="rows" id="dep"></div><p class="rule" id="rules"></p></div>
-   <div class="week" id="week"></div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="travas">
- <div class="in">
-  <h2>Onde travava e o que muda</h2>
-  <p class="intro">Cada trava de hoje virou uma regra com prazo e com dono.</p>
-  <div class="tr" id="tr"></div>
- </div>
-</section>
-
-<section class="band alt" id="leitura">
- <div class="in">
-  <h2>Como ler os pontos</h2>
-  <p class="intro">Só fica em alerta o que está atrasado <b>por nossa causa</b>. O que é do cliente aparece tracejado e vira lembrete, nunca alarme. É a mesma regra do semáforo de hoje, agora em cada etapa.</p>
-  <div class="states" id="states"></div>
- </div>
-</section>
-
-<section class="band" id="papeis">
- <div class="in">
-  <h2>Quem faz o quê</h2>
-  <p class="intro">São papéis, não nomes. Em cada franquia, alguém assume cada papel.</p>
-  <div class="roles" id="roles"></div>
- </div>
-</section>
-
-<section class="band alt" id="sites">
- <div class="in">
-  <h2>Para levar aos sites</h2>
-  <p class="intro">Tudo nesta página sai de um arquivo só, <code>funil-pos-venda/funil.json</code>. Os sites e a Central leem esse arquivo, e mudar um prazo ali muda em todos os lugares. Por cliente, só é preciso guardar a data do fechamento e o dia em que cada etapa foi concluída. Os pontos são calculados:</p>
-<pre><code>se concluída                      → concluída
-se hoje &lt; início da etapa          → ainda não começou
-se hoje &gt; prazo e dono = agência   → atrasada (nossa)
-se hoje &gt; prazo e dono = cliente   → cliente passou do prazo
-senão                             → com a agência / com o cliente</code></pre>
- </div>
-</section>
+<main id="app">
+ <section class="hero band"><div class="in"><h1>Carregando o funil…</h1><p class="lead">Central de clientes, cronogramas e modelo de cada marca.</p></div></section>
 </main>
-
-<footer class="band"><div class="in">Grupo Rápidos · funil pós-venda versão <span id="ver"></span>. Prazos em dias corridos a partir do fechamento (D0).</div></footer>
-
-<script>
-{
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D = n => n ? 'D+' + n : 'D0';
-const span = e => e.inicio === e.prazo ? D(e.prazo) : D(e.inicio) + ' a ' + D(e.prazo);
-const fmt = m => esc(m).replace(/\{([^}]+)\}/g, '<var>{$1}</var>');
-const STX = {feita:'concluída', agencia:'com a agência', cliente:'com o cliente', atrasada:'atrasada (nossa)', 'cliente-atrasado':'cliente passou do prazo', futura:'ainda não começou'};
-const SIM = {
- criativos:[['O cliente segura a aprovação por mais 3 dias','aprovacao',3],['A agência atrasa o 1º lote em 2 dias','lote1',2]],
- conteudos:[['O fundador atrasa o material em 3 dias','material',3],['A agência atrasa o 1º lote em 2 dias','lote1',2]],
- sistemas:[['O cliente atrasa acessos e dados em 4 dias','dados',4],['A agência atrasa a configuração em 3 dias','configuracao',3]]
-};
-const EX = {criativos:'Clínica Modelo', conteudos:'Fundador Modelo', sistemas:'Loja de Pneus Modelo'};
-const TX = {criativos:'#141414', conteudos:'#ffffff', sistemas:'#ffffff'};
-const FLAG = '<svg class="flag" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="2" width="2.5" height="27" fill="#fff"/><g transform="translate(6 3)"><rect width="22" height="15" fill="#fff"/><g fill="#131313"><rect width="5.5" height="5"/><rect x="11" width="5.5" height="5"/><rect x="5.5" y="5" width="5.5" height="5"/><rect x="16.5" y="5" width="5.5" height="5"/><rect y="10" width="5.5" height="5"/><rect x="11" y="10" width="5.5" height="5"/></g></g></svg>';
-
-let F = null, msgs = [];
-let st = {b:'criativos', dia:{}, on:{}};
-
-const brand = () => F.marcas.find(m => m.id === st.b) || F.marcas[0];
-const role = id => (F.papeis.find(p => p.id === id) || {nome:id}).nome;
-const dot = k => `<span class="d ${k}" aria-hidden="true">${k === 'atrasada' ? '<b>!</b>' : ''}</span>`;
-
-function plan(m, on){
- const et = m.etapas.map(e => ({...e, ini:e.inicio, pz:e.prazo, done:e.prazo, extra:0}));
- et.forEach((e, i) => {
-  const k = SIM[m.id].findIndex(s => s[1] === e.id);
-  if (k < 0 || !on[k]) return;
-  const dd = SIM[m.id][k][2];
-  e.done += dd; e.extra = dd;
-  et.forEach((x, j) => {
-   if (j <= i || x.fixo || x.prazo <= e.prazo) return;
-   if (x.inicio >= e.prazo) x.ini += dd;
-   x.pz += dd; x.done += dd;
-  });
- });
- return et;
-}
-function state(e, t){
- if (t > e.done) return 'feita';
- if (t < e.ini) return 'futura';
- if (t > e.pz) return e.dono === 'agencia' ? 'atrasada' : 'cliente-atrasado';
- return e.dono;
-}
-
-function renderTabs(){
- $('#tabs').innerHTML = F.marcas.map(m => `<a href="#${esc(m.id)}" style="--t:${esc(m.cor)};--tx:${TX[m.id] || '#fff'}" aria-current="${m.id === st.b}"><i></i>${esc(m.nome)}</a>`).join('');
-}
-
-function renderSim(){
- const m = brand(), on = st.on[m.id] || [false, false];
- const fim = m.etapas[m.etapas.length - 1];
- const max = fim.prazo + 6;
- const r = $('#dia'); r.max = max;
- let t = st.dia[m.id] ?? {criativos:6, conteudos:9, sistemas:12}[m.id] ?? 0;
- t = Math.min(t, max); r.value = t;
- $('#diaTxt').textContent = D(t);
- SIM[m.id].forEach((s, k) => { $('#sim' + k + 't').textContent = s[0]; $('#sim' + k).checked = !!on[k]; });
-
- const et = plan(m, on), ks = et.map(e => state(e, t));
- const n = et.length;
- let last = -1; ks.forEach((k, i) => { if (k === 'feita') last = i; });
- const tr = $('#track'); tr.style.setProperty('--n', n);
- tr.innerHTML = `<div class="rail"><span style="width:${last < 0 ? 0 : last / (n - 1) * 100}%"></span></div>` +
-  et.map((e, i) => `<li class="st">${i === n - 1 ? FLAG : ''}${dot(ks[i])}<strong>${esc(e.nome)}</strong><small>${span(e)}</small><em class="${ks[i]}">${STX[ks[i]]}</em></li>`).join('');
-
- const no = et.find(e => e.id === 'noar');
- const ch = et[n - 1];
- const atrasou = no && no.pz !== no.prazo;
- $('#prev').innerHTML = no ? `No ar previsto: <b>${D(no.pz)}</b>${atrasou ? ` (plano: ${D(no.prazo)}, ${no.pz - no.prazo} dias depois)` : ', no plano'}. Linha de chegada: <b>${D(ch.pz)}</b>.` : '';
-
- // cartão
- const open = et.map((e, i) => ({e, k:ks[i]})).filter(x => !['feita','futura'].includes(x.k));
- const ag = open.filter(x => x.k === 'agencia' || x.k === 'atrasada');
- const cl = open.filter(x => x.k === 'cliente' || x.k === 'cliente-atrasado');
- const late = open.find(x => x.k === 'atrasada');
- const pick = late || open.find(x => x.k === 'cliente-atrasado') || cl[0] || ag[0];
- const nxt = et.find((e, i) => ks[i] === 'futura');
- let hoje, alert = false;
- if (late) { hoje = `Resolver hoje: ${late.e.nome} passou do prazo (${D(late.e.pz)}).`; alert = true; }
- else if (ag.length) hoje = `Hoje é com a gente: ${ag.map(x => x.e.nome).join(' e ')}.`;
- else if (cl.length) hoje = `Esperando o cliente: ${cl[0].e.nome}. Mandar o lembrete.`;
- else if (nxt) hoje = `Próxima etapa: ${nxt.nome}, a partir de ${D(nxt.ini)}.`;
- else hoje = 'Linha de chegada cruzada. Agora segue o ritmo da semana.';
- const msg = pick ? pick.e.msg : (nxt ? '' : F.ritmo.semana[0].msg);
- msgs[0] = msg;
- const li = x => {
-  const over = t - x.e.pz;
-  return `<li${x.k === 'atrasada' ? ' class="lt"' : ''}>${esc(x.e.nome)}${over > 0 ? ` · ${over} ${over > 1 ? 'dias' : 'dia'} além do prazo` : ` · até ${D(x.e.pz)}`}</li>`;
- };
- $('#card').innerHTML = `
-  <div class="hd"><h3>${esc(EX[m.id] || 'Cliente modelo')}</h3><span class="chip">${esc(m.nome)}</span><span class="note">${D(t)} de ${D(ch.pz)}</span></div>
-  <div class="mini">${et.map((e, i) => (i ? `<i class="${ks[i - 1] === 'feita' && ks[i] !== 'futura' ? 'on' : ''}"></i>` : '') + dot(ks[i])).join('')}</div>
-  <p class="today${alert ? ' alert' : ''}">${esc(hoje)}</p>
-  <div class="cols">
-   <div><h4>Falta da agência</h4>${ag.length ? `<ul>${ag.map(li).join('')}</ul>` : '<p class="none">Nada. Tudo o que era nosso está feito.</p>'}</div>
-   <div><h4>Falta do cliente</h4>${cl.length ? `<ul>${cl.map(li).join('')}</ul>` : '<p class="none">Nada pendente.</p>'}</div>
-  </div>
-  ${msg ? `<div class="msg"><div class="mh">Mensagem pronta · sai só com o OK do Luiz<button class="cp" data-copy="0">Copiar</button></div><p>${fmt(msg)}</p></div>` : ''}
-  <p class="note">Cliente fictício, só para mostrar como o cartão fica na Central.</p>`;
-}
-
-function renderBrand(){
- const m = brand();
- document.documentElement.style.setProperty('--c', m.cor);
- document.documentElement.style.setProperty('--on', TX[m.id] || '#fff');
- const fim = m.etapas[m.etapas.length - 1];
- const no = m.etapas.find(e => e.id === 'noar');
- $('#h1').textContent = `${m.nome}: no ar em ${no ? no.prazo : '?'} dias, linha de chegada no ${D(fim.prazo)}`;
- $('#lead').innerHTML = `<b>${esc(m.foco)}.</b> ${esc(m.entrega)} Linha de chegada: ${esc(m.chegada.charAt(0).toLowerCase() + m.chegada.slice(1)).replace("nps","NPS")}.`;
- renderTabs();
- renderSim();
-
- $('#etH').textContent = `As ${m.etapas.length} etapas da ${m.nome}`;
- $('#etP').textContent = 'Ponto cheio: etapa da agência. Ponto tracejado: etapa que espera o cliente. Prazos em dias corridos desde o fechamento.';
- msgs = [msgs[0]];
- $('#tl').innerHTML = m.etapas.map(e => {
-  const i = msgs.push(e.msg) - 1;
-  const ag = e.dono === 'agencia';
-  return `<li>
-   <div class="when">${span(e)}</div>${dot(ag ? 'pa' : 'cliente')}
-   <div class="body">
-    <div class="hd"><h3>${esc(e.nome)}</h3><span class="chip${ag ? '' : ' cl'}">${ag ? 'com a agência' : 'com o cliente'}</span></div>
-    <p class="faz">${fmt(e.faz)}</p>
-    <dl><div><dt>O cliente faz</dt><dd>${esc(e.cliente)}</dd></div><div><dt>Concluída quando</dt><dd>${esc(e.concluida)}</dd></div><div><dt>Se passar do prazo</dt><dd>${esc(e.seAtrasar)}</dd></div></dl>
-    <div class="who">${e.quem.map(q => `<span class="${q === 'cliente' ? 'cli' : ''}">${esc(role(q))}</span>`).join('')}</div>
-    <div class="msg"><div class="mh">Mensagem da etapa<button class="cp" data-copy="${i}">Copiar</button></div><p>${fmt(e.msg)}</p></div>
-   </div></li>`;
- }).join('');
-
- $('#dep').innerHTML = m.depois.map(d => `<div><b>${esc(d.nome)}</b><p>${esc(d.regra)}</p></div>`).join('');
- $('#week').innerHTML = F.ritmo.semana.map(w => {
-  const i = msgs.push(w.msg) - 1;
-  return `<div class="msg"><div class="mh">${esc(w.dia)}: ${esc(w.objetivo.toLowerCase())}<button class="cp" data-copy="${i}">Copiar</button></div><p>${fmt(w.msg)}</p></div>`;
- }).join('');
-}
-
-function renderStatic(){
- $('#rules').innerHTML = [F.ritmo.atendimento, F.ritmo.resposta, F.ritmo.regraMensagem].map(esc).join('<br>');
- $('#tr').innerHTML = F.travas.map(x => `<div><p class="a"><span class="lab">Hoje</span>${esc(x.trava)}</p><p class="b"><span class="lab">No funil</span>${esc(x.muda)}</p></div>`).join('');
- $('#states').innerHTML = F.estados.map(s => `<div>${dot(s.id)}<div><b>${esc(s.nome)}</b><p>${esc(s.regra)}</p></div></div>`).join('');
- $('#roles').innerHTML = F.papeis.map(p => `<div><b>${esc(p.nome)}</b><p>${esc(p.faz)}</p></div>`).join('');
- $('#ver').textContent = F.versao + ' de ' + F.atualizado.split('-').reverse().join('/');
-}
-
-function route(){
- const h = location.hash.slice(1);
- if (F && F.marcas.some(m => m.id === h) && h !== st.b) { st.b = h; renderBrand(); snap(); window.scrollTo({top:0}); }
-}
-function snap(){ window.claude?.hot?.snapshot?.(() => st); }
-
-$('#dia').addEventListener('input', e => { st.dia[st.b] = +e.target.value; renderSim(); snap(); });
-[0, 1].forEach(k => $('#sim' + k).addEventListener('change', e => {
- const on = st.on[st.b] || [false, false]; on[k] = e.target.checked; st.on[st.b] = on; renderSim(); snap();
-}));
-document.addEventListener('click', async e => {
- const b = e.target.closest('[data-copy]'); if (!b) return;
- try { await navigator.clipboard.writeText(msgs[+b.dataset.copy] || ''); b.textContent = 'Copiado'; }
- catch { b.textContent = 'Selecione e copie'; }
- setTimeout(() => { b.textContent = 'Copiar'; }, 1800);
-});
-addEventListener('hashchange', route);
-addEventListener('claude:export', e => {
- if (!F) return;
- e.detail.setRows('#tl', F.marcas.flatMap(m => m.etapas.map(x => ({
-  'Marca':m.nome, 'Etapa':x.nome, 'Prazo':span(x), 'Dono':x.dono === 'agencia' ? 'agência' : 'cliente',
-  'Quem':x.quem.map(role).join(', '), 'A agência faz':x.faz, 'O cliente faz':x.cliente,
-  'Concluída quando':x.concluida, 'Se passar do prazo':x.seAtrasar, 'Mensagem':x.msg
- }))));
-});
-
-function start(saved){
- if (saved && saved.b) st = {b:saved.b, dia:saved.dia || {}, on:saved.on || {}};
- fetch('funil.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-  F = j;
-  const h = location.hash.slice(1);
-  if (F.marcas.some(m => m.id === h)) st.b = h;
-  renderStatic(); renderBrand();
- }).catch(() => { $('#h1').textContent = 'Funil pós-venda'; $('#err').textContent = 'Não consegui carregar o arquivo funil.json. Recarregue a página.'; });
-}
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-}
-</script>
+<footer class="band"><div class="in" id="foot">Grupo Rápidos · funil pós-venda.</div></footer>
+<script type="module" src="app.js"></script>
 </body>
 </html>
