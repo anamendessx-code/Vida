@@ -1,0 +1,735 @@
+{
+  "versao": "1.0",
+  "atualizado": "2026-12-18",
+  "observacao": "Prazos sugeridos a partir do processo atual. D0 = dia em que o cliente fechou. Ajustar antes de virar padrão das franquias.",
+  "estados": [
+    {
+      "id": "feita",
+      "nome": "Concluída",
+      "regra": "A etapa cumpriu o critério de concluída."
+    },
+    {
+      "id": "agencia",
+      "nome": "Com a agência",
+      "regra": "Etapa aberta, da agência, dentro do prazo."
+    },
+    {
+      "id": "cliente",
+      "nome": "Com o cliente",
+      "regra": "Etapa aberta esperando o cliente. Nunca conta como atraso da agência."
+    },
+    {
+      "id": "atrasada",
+      "nome": "Atrasada (nossa)",
+      "regra": "Etapa da agência que passou do prazo. É o único estado de alerta."
+    },
+    {
+      "id": "cliente-atrasado",
+      "nome": "Cliente passou do prazo",
+      "regra": "Etapa do cliente que passou do prazo. Dispara o próximo lembrete, não é atraso nosso."
+    },
+    {
+      "id": "futura",
+      "nome": "Ainda não começou",
+      "regra": "O dia de início ainda não chegou."
+    }
+  ],
+  "papeis": [
+    {
+      "id": "comercial",
+      "nome": "Comercial",
+      "faz": "Fecha a proposta, cadastra o cliente no painel e passa o bastão no mesmo dia."
+    },
+    {
+      "id": "atendimento",
+      "nome": "Atendimento",
+      "faz": "Cria o grupo, envia contrato, cobrança e acessos, conduz a conexão do Instagram e responde o grupo."
+    },
+    {
+      "id": "aprovador",
+      "nome": "Aprovador (Luiz)",
+      "faz": "Dá o OK em toda mensagem ao cliente, em subir conteúdo e em gastar crédito. Liga quando o cliente trava."
+    },
+    {
+      "id": "socia",
+      "nome": "Ana (sócia)",
+      "faz": "Está em todos os grupos, recebe o cliente e entra nas conversas de NPS baixo e renovação."
+    },
+    {
+      "id": "producao",
+      "nome": "Produção",
+      "faz": "Estratégia, roteiros, design, edição e cortes. Entrega em lotes de 2 semanas."
+    },
+    {
+      "id": "trafego",
+      "nome": "Tráfego",
+      "faz": "Conta de anúncios, campanhas na Meta e no Google para quem contratou."
+    },
+    {
+      "id": "dev",
+      "nome": "Desenvolvimento",
+      "faz": "Configura e entrega os sistemas (CRM, assistente de IA, automações)."
+    },
+    {
+      "id": "rotina",
+      "nome": "Rotina das 8h30",
+      "faz": "Lê grupos e painel todo dia, atualiza a linha de cada cliente e prepara a mensagem do dia."
+    },
+    {
+      "id": "cliente",
+      "nome": "Cliente",
+      "faz": "Assina, paga, preenche o briefing, conecta, grava e aprova."
+    }
+  ],
+  "ritmo": {
+    "atendimento": "Segunda a sexta, das 9h às 18h; sábado, das 10h ao meio-dia.",
+    "resposta": "Toda mensagem do cliente no grupo é respondida em até 2 horas dentro do horário de atendimento. Passou disso, a rotina marca como atraso nosso.",
+    "regraMensagem": "Nenhuma mensagem sai para o cliente sem o OK do Aprovador.",
+    "semana": [
+      {
+        "dia": "Segunda",
+        "objetivo": "O que vem na semana",
+        "msg": "Bom dia, {nome}! Esta semana entram no ar {quantidade} conteúdos, com destaque para {destaque}. Se tiver alguma novidade, promoção ou evento, é só mandar aqui que a gente encaixa."
+      },
+      {
+        "dia": "Quarta",
+        "objetivo": "Precisam de algo?",
+        "msg": "Oi, {nome}! Passando para saber: precisam de algo da nossa parte esta semana? {pendencia_cliente}"
+      },
+      {
+        "dia": "Sexta",
+        "objetivo": "Resumo e horário",
+        "msg": "{nome}, resumo da semana: {quantidade} conteúdos no ar, {destaque}. Na próxima semana: {proximo}. Nosso atendimento é de segunda a sexta, das 9h às 18h, e sábado das 10h ao meio-dia. Bom fim de semana!"
+      }
+    ]
+  },
+  "marcas": [
+    {
+      "id": "criativos",
+      "nome": "Criativos Rápidos",
+      "foco": "O perfil da empresa",
+      "cor": "#FFC20E",
+      "simbolo": "play",
+      "entrega": "Instagram da empresa com 3 reels, 3 carrosséis e 3 posts por dia (cerca de 270 por mês). Anúncios na Meta e no Google para quem contrata. Stories: a agência manda a base e o cliente grava os bastidores. Clientes antigos seguem a grade do contrato (50 a 70 por mês).",
+      "chegada": "Primeiro mês completo e NPS respondido",
+      "etapas": [
+        {
+          "id": "fechou",
+          "nome": "Fechou",
+          "inicio": 0,
+          "prazo": 0,
+          "dono": "agencia",
+          "quem": [
+            "comercial"
+          ],
+          "faz": "Proposta aceita na reunião. Cadastra o cliente no painel com plano, tráfego sim ou não, prazo (3, 6 ou 12 meses) e dia de cobrança.",
+          "cliente": "Preenche os dados do contrato no botão de aceite da própria página da proposta.",
+          "concluida": "Cliente no painel com os dados do contrato completos.",
+          "seAtrasar": "Cadastro não feito no dia do fechamento: ponto atrasado do Comercial.",
+          "msg": "{nome}, que alegria ter vocês com a gente! Daqui a pouco você entra no grupo da Criativos Rápidos e recebe o contrato e o link de pagamento. Em até 11 dias o primeiro conteúdo está no ar."
+        },
+        {
+          "id": "grupo",
+          "nome": "Grupo e boas-vindas",
+          "inicio": 0,
+          "prazo": 0,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "socia"
+          ],
+          "faz": "Cria o grupo \"{Cliente} x Criativos Rápidos\" com foto padrão e descrição. Entram a agência, a Ana e o cliente. Envia as boas-vindas com a linha de chegada.",
+          "cliente": "Entra no grupo e salva o contato.",
+          "concluida": "Cliente no grupo e boas-vindas enviada.",
+          "seAtrasar": "Grupo não criado até o fim do dia do fechamento: atrasado (nosso).",
+          "msg": "Seja muito bem-vindo(a), {nome}! Este é o grupo oficial da {empresa} com a Criativos Rápidos. Aqui estão a nossa equipe e a Ana, nossa sócia. Os próximos passos são: 1) assinar o contrato pelo gov.br, 2) pagamento, 3) briefing no app (10 minutos), 4) conectar o Instagram com a gente numa chamada rápida. Em até 11 dias o primeiro conteúdo está no ar. Atendimento de segunda a sexta, das 9h às 18h, e sábado das 10h ao meio-dia."
+        },
+        {
+          "id": "contrato",
+          "nome": "Contrato assinado",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Gera o contrato com os dados do aceite, assina pela agência no gov.br e envia o link no mesmo dia.",
+          "cliente": "Assina pelo gov.br.",
+          "concluida": "As duas assinaturas no gov.br.",
+          "seAtrasar": "Lembrete no D+1 e no D+2. No D+3 o Aprovador liga. Não trava a produção.",
+          "msg": "{nome}, o contrato já está assinado por nós e esperando só você no gov.br: {link_contrato}. Leva 2 minutos. Qualquer dúvida, chama aqui."
+        },
+        {
+          "id": "pagamento",
+          "nome": "Primeiro pagamento",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Envia o link da InfinitePay ou o Pix. O dia deste pagamento vira o dia fixo de todo mês.",
+          "cliente": "Paga e manda o comprovante no grupo. A verba de anúncio é paga direto à Meta, fora do plano.",
+          "concluida": "Comprovante recebido e registrado no painel.",
+          "seAtrasar": "Lembrete no D+1. No D+3 o Aprovador liga. A produção do 1º lote começa com o pagamento confirmado.",
+          "msg": "{nome}, segue o link do pagamento: {link_pagamento}. Se preferir Pix: {pix}. Assim que pagar, manda o comprovante aqui que a gente já começa a produção. Daqui pra frente o vencimento fica todo dia {dia_cobranca}."
+        },
+        {
+          "id": "briefing",
+          "nome": "App e briefing",
+          "inicio": 0,
+          "prazo": 3,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Cria o acesso em criativosrapidos.com.br/app e manda o link direto do briefing.",
+          "cliente": "Cria a conta e responde o briefing (uns 10 minutos).",
+          "concluida": "Briefing 100% respondido no app.",
+          "seAtrasar": "Lembrete no D+2. No D+3 o Atendimento marca 15 minutos de chamada e preenche junto com o cliente.",
+          "msg": "{nome}, seu acesso ao app já está pronto: {link_app}. O briefing leva uns 10 minutos e é com ele que a gente acerta o tom da sua marca. Consegue responder até {data_prazo}?"
+        },
+        {
+          "id": "conexao",
+          "nome": "Instagram e anúncios conectados",
+          "inicio": 1,
+          "prazo": 5,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "trafego",
+            "cliente"
+          ],
+          "faz": "Em vez de só mandar o link, marca uma chamada de 15 minutos com tela compartilhada: aceitar o convite de testador do app da Meta, conectar pelo link e, se tiver tráfego, dar acesso à conta de anúncios.",
+          "cliente": "Entra na chamada de 15 minutos com o celular e o login do Instagram em mãos.",
+          "concluida": "Instagram conectado no app (e conta de anúncios liberada, se contratou tráfego).",
+          "seAtrasar": "No D+5 sem conexão entra o plano B: a equipe posta à mão e a etapa fica concluída com plano B. A conexão segue como pendência do cliente.",
+          "msg": "{nome}, falta só conectar o Instagram para os conteúdos saírem sozinhos. A gente faz junto em 15 minutos: qual horário fica melhor, {opcao_1} ou {opcao_2}? Deixa o celular e a senha do Instagram por perto."
+        },
+        {
+          "id": "lote1",
+          "nome": "Estratégia e 1º lote",
+          "inicio": 3,
+          "prazo": 8,
+          "dono": "agencia",
+          "quem": [
+            "producao",
+            "aprovador"
+          ],
+          "faz": "Monta a linha editorial e produz o 1º lote de 2 semanas. Sobe no app para aprovação com a base de stories.",
+          "cliente": "Nada. Só aguarda o lote.",
+          "concluida": "1º lote completo no app esperando aprovação.",
+          "seAtrasar": "Lote não entregue até o D+8: atrasado (nosso).",
+          "msg": "{nome}, o primeiro lote está no app para você aprovar: {link_app}. São as duas primeiras semanas. Você pode aprovar ou pedir ajuste em cada peça. Ajustes voltam em até 24 horas."
+        },
+        {
+          "id": "aprovacao",
+          "nome": "Aprovação do 1º lote",
+          "inicio": 8,
+          "prazo": 10,
+          "dono": "cliente",
+          "quem": [
+            "cliente",
+            "producao"
+          ],
+          "faz": "Ajusta em até 24 horas o que o cliente pedir.",
+          "cliente": "Aprova ou pede ajuste em até 48 horas.",
+          "concluida": "Lote aprovado no app.",
+          "seAtrasar": "Lembrete com 24 horas. Com 48 horas, vale a regra do contrato (sugestão: peça sem comentário em 48 horas conta como aprovada).",
+          "msg": "{nome}, ainda faltam {pendentes} peças para aprovar no app: {link_app}. Aprovando até {data_prazo}, a primeira já entra no ar no dia seguinte."
+        },
+        {
+          "id": "noar",
+          "nome": "No ar",
+          "inicio": 10,
+          "prazo": 11,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "trafego"
+          ],
+          "faz": "Liga o \"publicar\" das peças aprovadas, confere o 1º post publicado e, se contratou, sobe o tráfego.",
+          "cliente": "Grava os bastidores com a base de stories enviada.",
+          "concluida": "Primeiro post publicado pelo sistema.",
+          "seAtrasar": "Peça aprovada com \"publicar\" desligado por mais de 24 horas: atrasado (nosso).",
+          "msg": "{nome}, o primeiro conteúdo está no ar: {link_post}. A partir de agora é todo dia. Para os stories, mandamos a base do dia aqui no grupo: é só gravar os bastidores."
+        },
+        {
+          "id": "chegada",
+          "nome": "1º mês e NPS",
+          "inicio": 28,
+          "prazo": 30,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "socia"
+          ],
+          "faz": "Envia a pesquisa de NPS e faz 20 minutos de conversa com os resultados do mês.",
+          "cliente": "Responde a pesquisa (1 minuto).",
+          "concluida": "NPS respondido. Nota 9 ou 10: convite do Indique e ganhe. Nota 0 a 6: a Ana liga em 24 horas.",
+          "seAtrasar": "Pesquisa não enviada no D+30: atrasado (nosso).",
+          "msg": "{nome}, fechamos o primeiro mês juntos! Em uma nota de 0 a 10, quanto você indicaria a Criativos Rápidos para um amigo? {link_nps}. Sua resposta guia o próximo mês.",
+          "fixo": true
+        }
+      ],
+      "depois": [
+        {
+          "nome": "Lote a cada 2 semanas",
+          "regra": "Produção começa 5 dias antes do fim do lote anterior. O lote seguinte só entra no app quando o anterior estiver aprovado, para não acumular."
+        },
+        {
+          "nome": "Tráfego",
+          "regra": "Revisão semanal das campanhas. A verba é paga direto à Meta pelo cliente."
+        },
+        {
+          "nome": "NPS a cada 3 meses",
+          "regra": "Nota 9 ou 10: Indique e ganhe (desconto por indicado que fecha)."
+        },
+        {
+          "nome": "Renovação",
+          "regra": "30 dias antes do fim do contrato: conversa de resultados e proposta de renovação."
+        }
+      ]
+    },
+    {
+      "id": "conteudos",
+      "nome": "Conteúdos Rápidos",
+      "foco": "O perfil do dono",
+      "cor": "#E6262F",
+      "simbolo": "microfone",
+      "entrega": "Instagram pessoal do fundador com 9 reels, 6 carrosséis e 3 posts por dia (cerca de 540 por mês): roteiros do que gravar, cortes do que ele já grava, reacts e edição. Aprovação pelo app /conteudos.",
+      "chegada": "Primeiro mês completo e NPS respondido",
+      "etapas": [
+        {
+          "id": "fechou",
+          "nome": "Fechou",
+          "inicio": 0,
+          "prazo": 0,
+          "dono": "agencia",
+          "quem": [
+            "comercial"
+          ],
+          "faz": "Proposta aceita. Cadastra o fundador no painel com plano, prazo e dia de cobrança.",
+          "cliente": "Preenche os dados do contrato no aceite da página da proposta.",
+          "concluida": "Fundador no painel com os dados do contrato completos.",
+          "seAtrasar": "Cadastro não feito no dia: atrasado (nosso).",
+          "msg": "{nome}, bem-vindo(a) à Conteúdos Rápidos! Daqui a pouco você entra no grupo e recebe o contrato e o pagamento. Em até 15 dias o seu perfil está rodando todo dia."
+        },
+        {
+          "id": "grupo",
+          "nome": "Grupo e boas-vindas",
+          "inicio": 0,
+          "prazo": 0,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "socia"
+          ],
+          "faz": "Cria o grupo \"{Cliente} x Conteúdos Rápidos\" com foto padrão e descrição e envia as boas-vindas com a linha de chegada.",
+          "cliente": "Entra no grupo. Se tiver assessor ou social media, indica quem mais entra.",
+          "concluida": "Fundador no grupo e boas-vindas enviada.",
+          "seAtrasar": "Grupo não criado no dia: atrasado (nosso).",
+          "msg": "Seja muito bem-vindo(a), {nome}! Este é o seu grupo com a Conteúdos Rápidos. Os próximos passos são: 1) contrato pelo gov.br, 2) pagamento, 3) briefing no app (10 minutos), 4) conectar o Instagram, 5) mandar o que você já gravou e marcar a primeira gravação. Em até 15 dias o seu perfil roda todo dia."
+        },
+        {
+          "id": "contrato",
+          "nome": "Contrato assinado",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Gera, assina pela agência e envia o link do gov.br no mesmo dia.",
+          "cliente": "Assina pelo gov.br.",
+          "concluida": "As duas assinaturas no gov.br.",
+          "seAtrasar": "Lembrete no D+1 e no D+2. No D+3 o Aprovador liga. Não trava a produção.",
+          "msg": "{nome}, o contrato já está assinado por nós e esperando só você no gov.br: {link_contrato}. Leva 2 minutos."
+        },
+        {
+          "id": "pagamento",
+          "nome": "Primeiro pagamento",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Envia o link da InfinitePay ou o Pix. O dia deste pagamento vira o dia fixo de todo mês.",
+          "cliente": "Paga e manda o comprovante no grupo.",
+          "concluida": "Comprovante recebido e registrado no painel.",
+          "seAtrasar": "Lembrete no D+1. No D+3 o Aprovador liga.",
+          "msg": "{nome}, segue o link do pagamento: {link_pagamento}. Se preferir Pix: {pix}. Assim que pagar, manda o comprovante aqui. O vencimento fica todo dia {dia_cobranca}."
+        },
+        {
+          "id": "briefing",
+          "nome": "App e briefing do fundador",
+          "inicio": 0,
+          "prazo": 3,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Cria o acesso em criativosrapidos.com.br/conteudos e manda o link do briefing: história, temas, opiniões fortes, referências e o que não falar.",
+          "cliente": "Responde o briefing (uns 10 minutos).",
+          "concluida": "Briefing 100% respondido no app.",
+          "seAtrasar": "Lembrete no D+2. No D+3 vira chamada de 15 minutos e o Atendimento preenche junto.",
+          "msg": "{nome}, seu app de aprovação já está pronto: {link_app}. O briefing leva uns 10 minutos e é a base dos seus roteiros: sua história, seus temas e o que você não quer falar. Consegue até {data_prazo}?"
+        },
+        {
+          "id": "conexao",
+          "nome": "Instagram conectado",
+          "inicio": 1,
+          "prazo": 5,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Chamada de 15 minutos com tela compartilhada: convite de testador do app da Meta e conexão pelo link.",
+          "cliente": "Entra na chamada com o celular e o login do Instagram pessoal.",
+          "concluida": "Instagram pessoal conectado no app.",
+          "seAtrasar": "No D+5 sem conexão entra o plano B: a equipe posta à mão e a conexão segue como pendência do cliente.",
+          "msg": "{nome}, falta conectar o seu Instagram para os conteúdos saírem sozinhos. A gente faz junto em 15 minutos: {opcao_1} ou {opcao_2}?"
+        },
+        {
+          "id": "material",
+          "nome": "Material e 1ª gravação",
+          "inicio": 2,
+          "prazo": 7,
+          "dono": "cliente",
+          "quem": [
+            "producao",
+            "cliente"
+          ],
+          "faz": "Entrega os primeiros roteiros no D+4 e marca a primeira sessão de gravação.",
+          "cliente": "Manda o que já gravou (lives, podcasts, palestras, vídeos antigos) até o D+5 e grava os roteiros até o D+7.",
+          "concluida": "Material bruto recebido e 1ª gravação feita.",
+          "seAtrasar": "Sem material no D+5, a produção começa só com reacts e carrosséis e a gravação vira pendência do cliente.",
+          "msg": "{nome}, seus primeiros roteiros estão no app: {link_app}. Para os cortes, manda aqui tudo que você já gravou: lives, podcasts, palestras. E qual o melhor dia para gravar, {opcao_1} ou {opcao_2}?"
+        },
+        {
+          "id": "lote1",
+          "nome": "1º lote editado",
+          "inicio": 5,
+          "prazo": 12,
+          "dono": "agencia",
+          "quem": [
+            "producao",
+            "aprovador"
+          ],
+          "faz": "Edita cortes, reacts, roteirizados e carrosséis das 2 primeiras semanas e sobe no app.",
+          "cliente": "Nada. Só aguarda o lote.",
+          "concluida": "1º lote completo no app esperando aprovação.",
+          "seAtrasar": "Lote não entregue até o D+12: atrasado (nosso).",
+          "msg": "{nome}, o seu primeiro lote está no app: {link_app}. São as duas primeiras semanas. Aprove ou peça ajuste em cada peça. Ajustes voltam em até 24 horas."
+        },
+        {
+          "id": "aprovacao",
+          "nome": "Aprovação do 1º lote",
+          "inicio": 12,
+          "prazo": 14,
+          "dono": "cliente",
+          "quem": [
+            "cliente",
+            "producao"
+          ],
+          "faz": "Ajusta em até 24 horas o que o fundador pedir.",
+          "cliente": "Aprova ou pede ajuste em até 48 horas.",
+          "concluida": "Lote aprovado no app.",
+          "seAtrasar": "Lembrete com 24 horas. Com 48 horas, vale a regra do contrato (sugestão: sem comentário em 48 horas conta como aprovada).",
+          "msg": "{nome}, faltam {pendentes} peças para aprovar: {link_app}. Aprovando até {data_prazo}, o seu perfil começa a rodar no dia seguinte."
+        },
+        {
+          "id": "noar",
+          "nome": "No ar",
+          "inicio": 14,
+          "prazo": 15,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador"
+          ],
+          "faz": "Liga o \"publicar\" das peças aprovadas e confere o 1º post publicado.",
+          "cliente": "Grava os roteiros da semana no dia fixo combinado.",
+          "concluida": "Primeiro post publicado pelo sistema.",
+          "seAtrasar": "Peça aprovada com \"publicar\" desligado por mais de 24 horas: atrasado (nosso).",
+          "msg": "{nome}, o primeiro conteúdo está no ar: {link_post}. A partir de agora é todo dia. Toda segunda chegam os roteiros novos no app."
+        },
+        {
+          "id": "chegada",
+          "nome": "1º mês e NPS",
+          "inicio": 28,
+          "prazo": 30,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "socia"
+          ],
+          "faz": "Envia a pesquisa de NPS e faz 20 minutos de conversa com os números do perfil.",
+          "cliente": "Responde a pesquisa (1 minuto).",
+          "concluida": "NPS respondido. Nota 9 ou 10: Indique e ganhe. Nota 0 a 6: a Ana liga em 24 horas.",
+          "seAtrasar": "Pesquisa não enviada no D+30: atrasado (nosso).",
+          "msg": "{nome}, primeiro mês fechado! De 0 a 10, quanto você indicaria a Conteúdos Rápidos para outro empresário? {link_nps}",
+          "fixo": true
+        }
+      ],
+      "depois": [
+        {
+          "nome": "Roteiros toda segunda",
+          "regra": "Roteiros da semana no app na segunda. Gravação em dia fixo combinado com o fundador."
+        },
+        {
+          "nome": "Lote a cada 2 semanas",
+          "regra": "O lote seguinte só entra no app quando o anterior estiver aprovado."
+        },
+        {
+          "nome": "Combo com Criativos",
+          "regra": "Quem tem as duas marcas tem uma reunião estratégica por mês e uma linha para cada marca no mesmo cartão."
+        },
+        {
+          "nome": "NPS a cada 3 meses e renovação",
+          "regra": "Nota 9 ou 10: Indique e ganhe. Proposta de renovação 30 dias antes do fim do contrato."
+        }
+      ]
+    },
+    {
+      "id": "sistemas",
+      "nome": "Sistemas Rápidos",
+      "foco": "Sistemas sob medida",
+      "cor": "#1F6BFF",
+      "simbolo": "engrenagem",
+      "entrega": "CRM com WhatsApp, assistente de IA com nome próprio, funil, orçamento por link, agenda, retornos, ligações com nota, automações e painel do dono. Contrato e grupo separados do marketing.",
+      "chegada": "Primeiro mês de uso e NPS respondido",
+      "etapas": [
+        {
+          "id": "fechou",
+          "nome": "Fechou",
+          "inicio": 0,
+          "prazo": 0,
+          "dono": "agencia",
+          "quem": [
+            "comercial"
+          ],
+          "faz": "Proposta aceita com o escopo fechado: quais módulos entram e quantos usuários. Cadastra o projeto no painel.",
+          "cliente": "Preenche os dados do contrato no aceite da página da proposta.",
+          "concluida": "Projeto no painel com escopo e dados do contrato.",
+          "seAtrasar": "Cadastro não feito no dia: atrasado (nosso).",
+          "msg": "{nome}, bem-vindo(a) à Sistemas Rápidos! Hoje você entra no grupo do projeto e recebe o contrato. O sistema fica no ar em cerca de 25 dias."
+        },
+        {
+          "id": "grupo",
+          "nome": "Grupo e contrato",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "cliente"
+          ],
+          "faz": "Cria o grupo \"{Cliente} x Sistemas Rápidos\", separado do marketing, e envia o contrato do sistema pelo gov.br.",
+          "cliente": "Entra no grupo e assina o contrato.",
+          "concluida": "Cliente no grupo e as duas assinaturas no gov.br.",
+          "seAtrasar": "Grupo não criado no D0: atrasado (nosso). Contrato sem assinatura no D+3: o Aprovador liga.",
+          "msg": "{nome}, este é o grupo do seu sistema com a Sistemas Rápidos, separado do marketing. O contrato está esperando sua assinatura no gov.br: {link_contrato}. Os próximos passos são o pagamento e a reunião de diagnóstico."
+        },
+        {
+          "id": "pagamento",
+          "nome": "Pagamento",
+          "inicio": 0,
+          "prazo": 2,
+          "dono": "cliente",
+          "quem": [
+            "atendimento",
+            "cliente"
+          ],
+          "faz": "Envia a cobrança conforme a proposta.",
+          "cliente": "Paga e manda o comprovante.",
+          "concluida": "Comprovante recebido e registrado.",
+          "seAtrasar": "Lembrete no D+1. No D+3 o Aprovador liga. A configuração começa com o pagamento confirmado.",
+          "msg": "{nome}, segue a cobrança do projeto: {link_pagamento}. Assim que confirmar, a gente marca o diagnóstico."
+        },
+        {
+          "id": "diagnostico",
+          "nome": "Diagnóstico",
+          "inicio": 2,
+          "prazo": 5,
+          "dono": "agencia",
+          "quem": [
+            "dev",
+            "atendimento"
+          ],
+          "faz": "Reunião de 1 hora: processo comercial e financeiro, quem usa, número de WhatsApp, produtos e preços, nome e tom do assistente de IA. Sai um escopo de uma página.",
+          "cliente": "Participa da reunião com quem vai usar o sistema.",
+          "concluida": "Escopo de uma página aprovado pelo dono.",
+          "seAtrasar": "Reunião não feita até o D+5 por nossa causa: atrasado (nosso).",
+          "msg": "{nome}, vamos marcar o diagnóstico do seu sistema? É 1 hora, de preferência com quem vai usar no dia a dia. {opcao_1} ou {opcao_2}?"
+        },
+        {
+          "id": "dados",
+          "nome": "Acessos e dados",
+          "inicio": 5,
+          "prazo": 8,
+          "dono": "cliente",
+          "quem": [
+            "cliente",
+            "dev"
+          ],
+          "faz": "Manda a lista exata do que precisa, com modelo de planilha.",
+          "cliente": "Libera o número de WhatsApp e envia clientes, produtos e preços na planilha modelo.",
+          "concluida": "Acessos liberados e planilhas recebidas.",
+          "seAtrasar": "Lembrete no D+7. Atrasos aqui empurram a data de entrega e ficam registrados.",
+          "msg": "{nome}, para configurar seu sistema precisamos de: {lista}. Segue a planilha modelo: {link_planilha}. Consegue até {data_prazo}?"
+        },
+        {
+          "id": "configuracao",
+          "nome": "Configuração",
+          "inicio": 5,
+          "prazo": 18,
+          "dono": "agencia",
+          "quem": [
+            "dev"
+          ],
+          "faz": "Configura CRM, assistente de IA, funil, orçamento por link, agenda, retornos e automações. Sistema padrão (como a PneuGest) leva cerca de metade do tempo.",
+          "cliente": "Nada. Recebe uma prévia em vídeo no meio do caminho.",
+          "concluida": "Sistema completo em ambiente de teste.",
+          "seAtrasar": "Configuração não pronta no D+18: atrasado (nosso).",
+          "msg": "{nome}, prévia do seu sistema: {link_video}. O assistente já se chama {nome_assistente}. Na semana que vem você testa tudo."
+        },
+        {
+          "id": "validacao",
+          "nome": "Validação com o dono",
+          "inicio": 18,
+          "prazo": 21,
+          "dono": "cliente",
+          "quem": [
+            "cliente",
+            "dev"
+          ],
+          "faz": "Apresenta o sistema em uma chamada e corrige em até 48 horas o que o dono pedir.",
+          "cliente": "Testa e aprova.",
+          "concluida": "Dono aprovou o sistema.",
+          "seAtrasar": "Lembrete no D+20. No D+22 o Aprovador liga.",
+          "msg": "{nome}, seu sistema está pronto para teste: {link_sistema}. Testa com calma e anota o que quiser mudar. A gente ajusta em até 48 horas."
+        },
+        {
+          "id": "treinamento",
+          "nome": "Treinamento da equipe",
+          "inicio": 21,
+          "prazo": 24,
+          "dono": "agencia",
+          "quem": [
+            "dev",
+            "atendimento"
+          ],
+          "faz": "Aula de 1 hora com a equipe do cliente, gravada, com um manual curto.",
+          "cliente": "Reúne quem vai usar.",
+          "concluida": "Equipe treinada, aula gravada e manual enviados.",
+          "seAtrasar": "Treinamento não feito até o D+24 por nossa causa: atrasado (nosso).",
+          "msg": "{nome}, o treinamento da equipe fica para {data}. É 1 hora e fica gravado. Quem vai usar o sistema precisa estar."
+        },
+        {
+          "id": "noar",
+          "nome": "No ar",
+          "inicio": 24,
+          "prazo": 25,
+          "dono": "agencia",
+          "quem": [
+            "dev",
+            "aprovador"
+          ],
+          "faz": "Liga o sistema na operação real e acompanha o primeiro dia.",
+          "cliente": "Começa a usar.",
+          "concluida": "Sistema rodando com dados reais.",
+          "seAtrasar": "Entrada no ar depois do D+25 por nossa causa: atrasado (nosso).",
+          "msg": "{nome}, seu sistema está no ar! Nas próximas 2 semanas a gente acompanha o uso de perto. Qualquer coisa, chama aqui."
+        },
+        {
+          "id": "assistido",
+          "nome": "Uso assistido",
+          "inicio": 25,
+          "prazo": 39,
+          "dono": "agencia",
+          "quem": [
+            "dev",
+            "rotina"
+          ],
+          "faz": "Duas semanas olhando o uso todo dia e ajustando o que travar.",
+          "cliente": "Usa e avisa o que travar.",
+          "concluida": "Duas semanas de uso sem pendência aberta.",
+          "seAtrasar": "Pedido de ajuste parado há mais de 48 horas: atrasado (nosso).",
+          "msg": "{nome}, primeira semana de sistema: {resumo_uso}. Ajustamos {ajustes}. Tem mais alguma coisa que está travando?"
+        },
+        {
+          "id": "chegada",
+          "nome": "1º mês de uso e NPS",
+          "inicio": 53,
+          "prazo": 55,
+          "dono": "agencia",
+          "quem": [
+            "atendimento",
+            "aprovador",
+            "socia"
+          ],
+          "faz": "Envia o NPS e mostra os números do painel do dono no primeiro mês.",
+          "cliente": "Responde a pesquisa (1 minuto).",
+          "concluida": "NPS respondido. Nota 9 ou 10: indicação. Nota 0 a 6: a Ana liga em 24 horas.",
+          "seAtrasar": "Pesquisa não enviada no D+55: atrasado (nosso).",
+          "msg": "{nome}, um mês de sistema rodando! De 0 a 10, quanto você indicaria a Sistemas Rápidos? {link_nps}"
+        }
+      ],
+      "depois": [
+        {
+          "nome": "Manutenção",
+          "regra": "Revisão mensal do uso durante a manutenção (na PneuGest, 6 meses grátis)."
+        },
+        {
+          "nome": "Fim da manutenção grátis",
+          "regra": "No 5º mês: conversa sobre continuidade, manutenção paga ou sociedade, conforme a proposta."
+        },
+        {
+          "nome": "Marketing junto",
+          "regra": "Quem tem sistema e marketing tem uma linha para cada marca no mesmo cartão, com grupos separados."
+        }
+      ]
+    }
+  ],
+  "travas": [
+    {
+      "trava": "O cliente demora para aprovar e a agência produz mais rápido do que ele aprova.",
+      "muda": "Janela de 48 horas com lembrete em 24 horas. O lote seguinte só entra no app quando o anterior estiver aprovado. Decisão para vocês: cláusula de aprovação automática em 48 horas."
+    },
+    {
+      "trava": "Conexão do Instagram e acesso à conta de anúncios.",
+      "muda": "Deixa de ser um link solto e vira uma chamada de 15 minutos no D+1. No D+5, plano B: a equipe posta à mão e a linha segue."
+    },
+    {
+      "trava": "Contrato que não volta assinado pelo gov.br.",
+      "muda": "Agência assina primeiro no D0. Lembrete no D+1 e no D+2 e ligação do Aprovador no D+3."
+    },
+    {
+      "trava": "Briefing não preenchido e dados do contrato que faltam.",
+      "muda": "Os dados do contrato são pedidos no botão de aceite da proposta. Briefing sem resposta no D+3 vira chamada e o Atendimento preenche junto."
+    },
+    {
+      "trava": "Mensagem do cliente sem resposta ou peça aprovada com \"publicar\" desligado.",
+      "muda": "A rotina das 8h30 marca como atraso nosso: mensagem sem resposta há mais de 2 horas úteis e peça aprovada parada há mais de 24 horas."
+    },
+    {
+      "trava": "Pagamento sem comprovante.",
+      "muda": "A produção do 1º lote só começa com o pagamento confirmado. Lembrete no D+1 e ligação no D+3."
+    }
+  ]
+}
